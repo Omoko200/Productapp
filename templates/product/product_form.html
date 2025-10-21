@@ -1,0 +1,21 @@
+{% extends "product/base.html" %}
+{% block title %}Add/Edit Product{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto bg-white shadow p-6 rounded-lg">
+    <h2 class="text-xl font-bold mb-4">
+        {% if form.instance.pk %}Edit Product{% else %}Add Product{% endif %}
+    </h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="mt-4 flex justify-end">
+            <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+                Save
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
